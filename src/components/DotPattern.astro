@@ -1,0 +1,28 @@
+---
+interface Props {
+  className?: string;
+  dotSize?: number;
+  spacing?: number;
+  opacity?: number;
+}
+
+const { className = "", dotSize = 1, spacing = 20, opacity = 0.2 } = Astro.props;
+---
+
+<div class={`dot-pattern ${className}`}></div>
+
+<style define:vars={{ dotSize: `${dotSize}px`, spacing: `${spacing}px`, opacity }}>
+  .dot-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, var(--opacity)) var(--dotSize),
+      transparent var(--dotSize)
+    );
+    background-size: var(--spacing) var(--spacing);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 0%, transparent 70%);
+    pointer-events: none;
+  }
+</style>
