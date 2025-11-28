@@ -1,19 +1,20 @@
 ---
 const navItems = [
-  { name: "Home", href: "/" },
-  { name: "Pricing", href: "/pricing" },
-  { name: "Plans", href: "/plans" },
-  { name: "About", href: "/about" },
+  { name: "Home", href: "#home" },
+  { name: "Solutions", href: "#solutions" },
+  { name: "Pricing", href: "#pricing" },
+  { name: "Plans", href: "#plans" },
+  { name: "About", href: "#about" },
 ];
 ---
 
 <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md">
   <div class="container mx-auto px-6 py-5">
     <div class="flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2 group">
+      <a href="#home" class="flex items-center gap-2 group">
         <div class="text-white transition-transform group-hover:scale-105">
           <div class="text-4xl font-bold tracking-tight">SoS</div>
-          <div class="text-[10px] font-normal tracking-[0.2em] text-gray-400 uppercase">
+          <div class="text-[10px] font-normal tracking-[0.2em] text-neutral-400 uppercase">
             Stress Less Achieve More
           </div>
         </div>
@@ -24,7 +25,7 @@ const navItems = [
           navItems.map((item) => (
             <a
               href={item.href}
-              class="px-4 py-2 text-gray-300 hover:text-white hover:bg-white/5 rounded-lg transition-all text-sm font-medium"
+              class="px-4 py-2 text-neutral-300 hover:text-white hover:bg-white/5 rounded-lg transition-all text-sm font-medium"
             >
               {item.name}
             </a>
