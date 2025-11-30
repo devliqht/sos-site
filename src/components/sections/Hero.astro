@@ -1,9 +1,12 @@
 ---
-import GridBackground from "./GridBackground.astro";
-import DotPattern from "./DotPattern.astro";
+import GridBackground from "../common/GridBackground.astro";
+import DotPattern from "../common/DotPattern.astro";
 ---
 
-<section id="home" class="relative min-h-screen w-full overflow-hidden bg-black border-b border-white/15">
+<section
+  id="home"
+  class="relative min-h-screen w-full overflow-hidden bg-black border-b border-white/15"
+>
   <GridBackground className="z-1" gridSize={40} opacity={0.15} />
   <DotPattern className="z-2" dotSize={1.5} spacing={30} opacity={0.1} />
   <div class="absolute inset-0 flex flex-col items-center justify-center z-10">

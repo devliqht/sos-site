@@ -1,0 +1,94 @@
+---
+import GridBackground from "../common/GridBackground.astro";
+import DotPattern from "../common/DotPattern.astro";
+import { pricingPlans } from "../../data/pricing";
+---
+
+<section
+  id="pricing"
+  class="relative min-h-screen w-full bg-black py-24 overflow-hidden scroll-mt-12"
+>
+  <GridBackground className="z-1" gridSize={40} opacity={0.1} />
+  <DotPattern className="z-2" dotSize={1} spacing={25} opacity={0.05} />
+
+  <div class="relative z-10 container mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-block mb-4">
+        <span
+          class="text-sm font-medium text-neutral-400 uppercase tracking-wider px-4 py-2 rounded-full border border-white/10 bg-white/5"
+        >
+          Pricing Plans
+        </span>
+      </div>
+
+      <h2 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6">
+        Simple, Transparent Pricing
+      </h2>
+
+      <p class="text-xl text-neutral-400 max-w-3xl mx-auto leading-relaxed">
+        Choose the perfect plan for your organization. Scale as you grow.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      {
+        pricingPlans.map((plan) => (
+          <div
+            class={`relative rounded-2xl p-8 border backdrop-blur-sm transition-all duration-300 ${
+              plan.highlighted
+                ? "border-white/30 bg-white/15 shadow-lg shadow-white/10 md:scale-105"
+                : "border-white/10 bg-white/5 hover:bg-white/10"
+            }`}
+          >
+            {plan.highlighted && (
+              <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <span class="px-4 py-1 rounded-full bg-white/20 text-white text-xs font-semibold uppercase border border-white/30">
+                  Recommended
+                </span>
+              </div>
+            )}
+
+            <div class="mb-8">
+              <h3 class="text-2xl font-bold text-white mb-2">{plan.name}</h3>
+              <p class="text-neutral-400 text-sm">{plan.description}</p>
+            </div>
+
+            <div class="mb-8">
+              <span class="text-4xl font-bold text-white">{plan.price}</span>
+              {plan.price !== "Custom" && <span class="text-neutral-400 ml-2">/month</span>}
+            </div>
+
+            <button
+              class={`w-full py-3 px-4 rounded-lg font-semibold transition-all duration-300 mb-8 ${
+                plan.highlighted
+                  ? "bg-white text-black hover:bg-neutral-200"
+                  : "bg-white/10 text-white border border-white/20 hover:bg-white/20"
+              }`}
+            >
+              {plan.price === "Custom" ? "Contact Sales" : "Get Started"}
+            </button>
+
+            <div class="space-y-4">
+              {plan.features.map((feature) => (
+                <div class="flex items-start gap-3">
+                  <svg
+                    class="w-5 h-5 text-white/60 shrink-0 mt-0.5"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span class="text-neutral-300 text-sm">{feature}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

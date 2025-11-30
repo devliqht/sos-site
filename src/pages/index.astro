@@ -1,12 +1,20 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Navbar from "@/components/Navbar.astro";
-import Hero from "@/components/Hero.astro";
-import Solutions from "@/components/Solutions.astro";
+import Navbar from "@/components/common/Navbar";
+import Hero from "@/components/sections/Hero.astro";
+import Solutions from "@/components/sections/Solutions.astro";
+import SolutionsCarousel from "@/components/common/SolutionsCarousel";
+import Pricing from "@/components/sections/Pricing.astro";
+import About from "@/components/sections/About.astro";
+import Footer from "@/components/sections/Footer.astro";
 ---
 
 <BaseLayout title="Student Org Suite - Home">
-  <Navbar />
+  <Navbar client:load />
   <Hero />
   <Solutions />
+  <SolutionsCarousel client:load />
+  <Pricing />
+  <About />
+  <Footer />
 </BaseLayout>
