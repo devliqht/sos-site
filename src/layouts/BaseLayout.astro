@@ -1,4 +1,6 @@
 ---
+import "@/styles/globals.css";
+
 interface Props {
   title?: string;
   description?: string;
@@ -19,7 +21,6 @@ const {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <link rel="stylesheet" href="/src/styles/globals.css" />
   </head>
   <body>
     <slot />
