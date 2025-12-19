@@ -5,6 +5,7 @@ interface Props {
   description: string;
   icon: "MessageSquare" | "Award" | "BarChart3" | "QrCode";
   index: number;
+  link: string;
 }
 
 const iconMap = {
@@ -14,12 +15,15 @@ const iconMap = {
   QrCode: QrCode,
 };
 
-export default function SolutionCard({ title, description, icon, index }: Props) {
+export default function SolutionCard({ title, description, icon, index, link }: Props) {
   const IconComponent = iconMap[icon];
 
   return (
-    <div
-      className="group relative h-full bg-neutral-900/50 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 overflow-hidden"
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group relative h-full bg-neutral-900/50 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 overflow-hidden cursor-pointer block"
       style={{ animationDelay: `${index * 100}ms` }}
     >
       <div className="relative p-8 h-full flex flex-col">
@@ -42,6 +46,6 @@ export default function SolutionCard({ title, description, icon, index }: Props)
       </div>
 
       <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
-    </div>
+    </a>
   );
 }

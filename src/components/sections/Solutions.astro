@@ -9,24 +9,28 @@ const solutions = [
     description:
       "A custom AI-driven chatbot designed to answer student queries, provide organization information, and assist with common questions 24/7.",
     icon: "MessageSquare",
+    link: "https://sos-chatbot-trhe.vercel.app",
   },
   {
     title: "Certificate Generator",
     description:
       "Automatically generate professional certificates for events, workshops, and achievements with customizable templates and bulk processing.",
     icon: "Award",
+    link: "https://credenza-sigma.vercel.app",
   },
   {
     title: "Event Insights Generator",
     description:
       "Analyze feedback forms using AI to generate actionable insights, sentiment analysis, and comprehensive reports for your events.",
     icon: "BarChart3",
+    link: "https://events-feedback-forms-analyzer.vercel.app/",
   },
   {
     title: "QR Code Attendance Checker",
     description:
       "Streamline event check-ins with custom QR codes, real-time attendance tracking, and automated participant management.",
     icon: "QrCode",
+    link: "https://qr-attendance-system-xi.vercel.app",
   },
 ];
 ---
@@ -65,6 +69,7 @@ const solutions = [
             title={solution.title}
             description={solution.description}
             icon={solution.icon as "MessageSquare" | "Award" | "BarChart3" | "QrCode"}
+            link={solution.link}
             index={index}
             client:load
           />
